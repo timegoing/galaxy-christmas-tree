@@ -588,6 +588,17 @@ export class SoundEngine {
       return false;
     }
 
+    // 文件型曲目（HTMLAudioElement）不依赖 AudioContext：在用户手势的同步阶段就
+    // 尝试 play()，避免后续 await（ctx.resume 等）跨异步边界后 transient activation
+    // 失效，导致 play() 被浏览器自动播放策略拦截（表现为「点击后不播放」）。
+    if (fromGesture && this.currentTrack?.file) {
+      this._maybeStartMusic();
+      if (this.isPlaying) {
+        this._emitChange();
+        return true;
+      }
+    }
+
     this._configureAudioSession();
     const ctx = this.ensureAudio();
     if (isIOS && fromGesture && ctx && ctx.state !== 'running') {
