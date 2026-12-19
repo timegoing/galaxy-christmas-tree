@@ -3,7 +3,7 @@ export const CHRISTMAS_TRACKS = [
   {
     id: 'haoBuRongYi',
     name: '🎵 好不容易 · 方大同',
-    file: './assets/audio/hao-bu-rong-yi.mp3',
+    file: 'https://cdn.jsdelivr.net/gh/timegoing/galaxy-christmas-tree@main/public/assets/audio/hao-bu-rong-yi.mp3',
     volume: 0.72,
   },
   {
