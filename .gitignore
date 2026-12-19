@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 构建产物（CI / 本地 npm run build 生成）
+dist/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log
+
+# 编辑器
+.vscode/
+.idea/
